@@ -101,7 +101,7 @@ OpenAI 兼容 API，地址 `https://api.moonshot.cn/v1`，模型 `kimi-k2.5`。
 
 #### Ollama qwen35-uncensored — 备用模型
 
-本地 Ollama 服务，地址 `http://100.108.88.120:11434`。
+本地 Ollama 服务，地址 `http://localhost:11434`。
 
 脚本: `tools/ollama_query.py`
 - 纯 urllib 实现，无外部依赖

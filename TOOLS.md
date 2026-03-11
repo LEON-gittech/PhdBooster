@@ -16,31 +16,31 @@ Use the local Ollama instance for text generation and vision tasks. This tool al
 #### Text-only Queries
 ```bash
 # Basic text query
-exec python C:\Users\zzwcs\.openclaw\tools\ollama_query.py --prompt "Explain quantum computing in simple terms"
+exec python ollama_query.py --prompt "Explain quantum computing in simple terms"
 
 # With JSON output for structured parsing
-exec python C:\Users\zzwcs\.openclaw\tools\ollama_query.py --prompt "Generate 5 taglines for a coffee shop" --json
+exec python ollama_query.py --prompt "Generate 5 taglines for a coffee shop" --json
 ```
 
 #### Vision Queries (with images)
 ```bash
 # Describe an image file
-exec python C:\Users\zzwcs\.openclaw\tools\ollama_query.py --prompt "Describe this image in detail" --image-file /path/to/image.png
+exec python ollama_query.py --prompt "Describe this image in detail" --image-file /path/to/image.png
 
 # Extract text from image (OCR)
-exec python C:\Users\zzwcs\.openclaw\tools\ollama_query.py --prompt "Extract all text visible in this image" --image-file screenshot.png
+exec python ollama_query.py --prompt "Extract all text visible in this image" --image-file screenshot.png
 
 # Visual question answering
-exec python C:\Users\zzwcs\.openclaw\tools\ollama_query.py --prompt "What colors are used in this logo?" --image-file logo.png --json
+exec python ollama_query.py --prompt "What colors are used in this logo?" --image-file logo.png --json
 ```
 
 #### Advanced Usage
 ```bash
 # Specify a specific model (overrides auto-selection)
-exec python C:\Users\zzwcs\.openclaw\tools\ollama_query.py --prompt "Hello" --model qwen35-uncensored
+exec python ollama_query.py --prompt "Hello" --model qwen35-uncensored
 
 # Stream output (real-time token generation)
-exec python C:\Users\zzwcs\.openclaw\tools\ollama_query.py --prompt "Write a short poem" --stream
+exec python ollama_query.py --prompt "Write a short poem" --stream
 ```
 
 ### Auto-Model Selection
@@ -92,8 +92,8 @@ User: "Translate this Japanese text to English"
 ```
 
 ### Configuration
-- **Ollama Host**: `http://100.108.88.120:11434`
-- **Script Path**: `C:\Users\zzwcs\.openclaw\tools\ollama_query.py`
+- **Ollama Host**: `http://localhost:11434` (configurable via `OLLAMA_URL` env var)
+- **Script Path**: `ollama_query.py`
 - **Timeout**: 300 seconds
 
 ### Notes

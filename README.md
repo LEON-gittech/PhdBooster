@@ -4,86 +4,88 @@
 
 # PhdBooster 🎓🚀
 
-**提升摸鱼质量 = 提升科研效率**
+**Better breaks = Better research**
 
-*你负责改变世界，我负责帮你找到好看的视频* ✨
+*You focus on changing the world. We'll find you the good videos.* ✨
 
 [![OpenClaw](https://img.shields.io/badge/Powered%20by-OpenClaw-red?style=flat-square)](https://github.com/anthropics/openclaw)
 [![HuggingFace](https://img.shields.io/badge/🤗%20Model-Qwen3.5--9B--Uncensored-yellow?style=flat-square)](https://huggingface.co/LEONW24/Qwen3.5-9B-Uncensored)
-[![Platform](https://img.shields.io/badge/Platform-抖音%20%7C%20小红书-pink?style=flat-square)]()
+[![Platform](https://img.shields.io/badge/Platform-Douyin%20%7C%20Xiaohongshu-pink?style=flat-square)]()
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)]()
+
+**[English](./README.md)** | [中文](./README_CN.md)
 
 </div>
 
 ---
 
-## 🤔 这是什么？
+## 🤔 What is this?
 
-读博压力大，刷视频放松却总刷到卖货和新闻？
+PhD life is stressful. You open Douyin or Xiaohongshu to relax, but all you get is ads and news?
 
-**PhdBooster** 是一个基于 [OpenClaw](https://github.com/anthropics/openclaw) 的 AI 自动浏览助手——它在你写论文的时候默默帮你刷抖音/小红书，用视觉大模型**真正"看懂"**每一条视频，遇到符合你审美的内容自动点赞收藏，帮你把推荐算法训练成你喜欢的样子。
+**PhdBooster** is an AI-powered browsing assistant built on [OpenClaw](https://github.com/anthropics/openclaw) — it scrolls through Douyin / Xiaohongshu while you write papers, uses vision models to **actually "see"** every video, and automatically likes & bookmarks content that matches your taste, training the recommendation algorithm to serve you better.
 
 ```
-你在写论文 📝
-  → PhdBooster 在帮你刷视频 📱
-    → AI "看懂"每条内容 👁️
-      → 符合口味？自动点赞收藏 ❤️
-        → 平台算法学会你的偏好 🧠
-          → 你放下论文打开手机，满屏都是你爱看的 😏
+You're writing a paper 📝
+  → PhdBooster is browsing videos for you 📱
+    → AI "sees" each video 👁️
+      → Matches your taste? Auto like & bookmark ❤️
+        → Platform algorithm learns your preferences 🧠
+          → You put down the paper, open your phone — feed is perfect 😏
 ```
 
 <div align="center">
 <img src="assets/banner.png" width="400" />
 
-*The more you use, the more you save — 用得越多，省得越多（指摸鱼时间）*
+*The more you use, the more you save (break time, that is)*
 </div>
 
 ---
 
-## 💡 为什么需要 PhdBooster？
+## 💡 Why PhdBooster?
 
-- 🔥 组会被老板喷完，需要看点好看的缓解一下
-- 💥 实验跑崩了，需要看点好看的平复心情
-- 📄 Paper 被拒了，需要看点好看的重建信心
-- 🌙 Deadline 前通宵，需要看点好看的续命
+- 🔥 Just got roasted in the group meeting — need some eye candy to recover
+- 💥 Experiment crashed — need something nice to calm down
+- 📄 Paper rejected — need a morale boost
+- 🌙 Pulling an all-nighter before the deadline — need fuel to survive
 
-但打开手机全是卖货、新闻、知识付费……好不容易放松五分钟，全浪费了 😑
+But your feed is full of ads, news, and paid courses... your 5-minute break is wasted 😑
 
-**PhdBooster 的哲学：摸鱼十分钟顶别人半小时，省下来的时间多看两篇 paper，这不就 boost 了吗** 🤷
+**PhdBooster's philosophy: 10 minutes of quality break > 30 minutes of junk scrolling. Time saved = more papers read = PhD boosted** 🤷
 
 ---
 
-## 🏗️ 架构
+## 🏗️ Architecture
 
 ```mermaid
 graph TD
-    A[🌐 打开浏览器] --> B[🔄 主循环]
-    B --> C[📊 单次 Evaluate 获取元数据]
-    C --> D{🎙️ 是直播间?}
-    D -->|是| E[⏭️ 跳过]
-    D -->|否| F[📝 文本预过滤]
-    F -->|非目标内容| E
-    F -->|可能感兴趣| G[📸 截图]
-    G --> H[🧠 视觉模型分析]
-    H --> I{❤️ 符合偏好?}
-    I -->|是| J[👍 点赞 + 验证]
-    I -->|否| E
-    E --> K[⬇️ 下滑到下一条]
+    A[🌐 Open Browser] --> B[🔄 Main Loop]
+    B --> C[📊 Single Evaluate — Extract Metadata]
+    C --> D{🎙️ Livestream?}
+    D -->|Yes| E[⏭️ Skip]
+    D -->|No| F[📝 Text Pre-filter]
+    F -->|Non-target| E
+    F -->|Potential match| G[📸 Screenshot]
+    G --> H[🧠 Vision Model Analysis]
+    H --> I{❤️ Matches Preference?}
+    I -->|Yes| J[👍 Like + Verify]
+    I -->|No| E
+    E --> K[⬇️ Scroll to Next]
     K --> B
     J --> K
-    B --> L{🎯 达到目标数?}
-    L -->|是| M[✅ 完成]
-    L -->|否| B
+    B --> L{🎯 Target Count Reached?}
+    L -->|Yes| M[✅ Done]
+    L -->|No| B
 ```
 
-**两级过滤漏斗**，既准又省：
+**Two-stage filtering funnel** — accurate and efficient:
 
-1. **文本快筛** 🏷️ — 解析标题、标签、作者信息，包含游戏/体育/新闻等关键词直接跳过，节省约 60% 的截图开销
-2. **视觉精筛** 👁️ — 对潜在目标截图，交给视觉大模型按你的偏好策略分析，真正"看懂"画面内容
+1. **Text quick-filter** 🏷️ — Parse title, hashtags, and author info. Skip videos containing non-target keywords (gaming, sports, news, etc.), saving ~60% of screenshot overhead.
+2. **Visual deep-filter** 👁️ — For potential matches, take a screenshot and send it to the vision model with your preference policy for analysis.
 
 ---
 
-## 📱 实际运行效果
+## 📱 Live Demo
 
 <div align="center">
 
@@ -91,146 +93,164 @@ graph TD
 &nbsp;&nbsp;&nbsp;&nbsp;
 <img src="assets/demo-screenshot.jpg" width="300" />
 
-*左：AI 分析视频后判断"非目标→跳过" | 右：AI 对不同视频的截图分析与对比*
+*Left: AI analyzes a video and decides "non-target → skip" | Right: AI compares screenshots of different videos*
 
 </div>
 
-可以看到 AI 会详细描述视频内容，然后基于你的偏好策略给出判断理由——不是盲目点赞，而是真的**有脑子**在看 🧠
+The AI provides detailed descriptions of video content, then gives a judgment with reasoning based on your preference policy — not blind liking, but genuinely **thinking** before acting 🧠
 
 ---
 
-## 🛠️ 技术栈
+## 🛠️ Tech Stack
 
-### 浏览器自动化
+### Browser Automation
 
-基于 **OpenClaw Browser**（底层为 Chrome CDP），真实浏览器操作，行为和人类一模一样。通过单次 `evaluate` 调用一次性获取页面元数据（作者、标题、标签、点赞按钮定位），最小化 CDP 往返次数。
+Built on **OpenClaw Browser** (Chrome CDP under the hood). Real browser operations, behavior identical to a human user. A single `evaluate` call extracts all page metadata (author, title, hashtags, like button position) to minimize CDP round-trips.
 
-### 主力 LLM
+### Primary LLM
 
-使用 **OpenRouter** 上的 `step-3.5-flash:free` 作为主力推理模型 🚀 吐 token 飞快，趁免费还没下架赶紧用起来！
+Uses `step-3.5-flash:free` on **OpenRouter** as the main reasoning model 🚀 — blazing fast token generation. Grab it while it's still free!
 
-由于该模型不支持多模态输入，视觉分析通过**工具调用**委托给专门的视觉模型 👇
+Since this model doesn't support multimodal input, visual analysis is delegated to dedicated vision models via **tool calls** 👇
 
-### 视觉模型（双保险）
+### Vision Models (Dual Fallback)
 
-**主力 — Kimi 2.5 (Moonshot AI)**
-- 端点：`https://api.moonshot.cn/v1/chat/completions`
-- 模型：`kimi-k2.5`
-- 优点：速度快、质量高、理解策略准确
+**Primary — Kimi 2.5 (Moonshot AI)**
+- Endpoint: `https://api.moonshot.cn/v1/chat/completions`
+- Model: `kimi-k2.5`
+- Pros: Fast, high quality, excellent policy comprehension
 
-**备用 — 本地 Ollama**
-- 模型：基于 [**LEONW24/Qwen3.5-9B-Uncensored**](https://huggingface.co/LEONW24/Qwen3.5-9B-Uncensored) 🤗
-- 优点：完全免费、离线可用、无内容审查限制（你懂的 😏）
-- 已上传至 HuggingFace，开箱即用
+**Fallback — Local Ollama**
+- Model: Based on [**LEONW24/Qwen3.5-9B-Uncensored**](https://huggingface.co/LEONW24/Qwen3.5-9B-Uncensored) 🤗
+- Pros: Completely free, works offline, no content filtering (you know why 😏)
+- Uploaded to HuggingFace, ready to use out of the box
 
-**回退逻辑**：优先 Kimi → 失败/超时/解析异常 → 自动切换 Ollama，保证可用性。
+**Fallback logic**: Kimi first → on failure / timeout / parse error → auto-switch to Ollama.
 
-### 偏好策略
+### Preference Policy
 
-你的"审美标准"就是一个 **Markdown 文件**（`edge_policy.md`），改完即生效，零代码调参。支持配置多份偏好策略随时切换 🔄
+Your "aesthetic standards" are defined in a simple **Markdown file** (`edge_policy.md`). Edit and it takes effect instantly — zero code changes. Support multiple policy files and switch anytime 🔄
 
 ---
 
-## 🚀 快速上手
+## 🚀 Quick Start
 
-### 前置条件
+### Prerequisites
 
-- [OpenClaw](https://github.com/anthropics/openclaw) 已安装并运行
+- [OpenClaw](https://github.com/anthropics/openclaw) installed and running
 - Python 3.10+
-- （可选）本地 Ollama 服务 + [LEONW24/Qwen3.5-9B-Uncensored](https://huggingface.co/LEONW24/Qwen3.5-9B-Uncensored) 模型
+- (Optional) Local Ollama + [LEONW24/Qwen3.5-9B-Uncensored](https://huggingface.co/LEONW24/Qwen3.5-9B-Uncensored) model
 
-### 1. 启动 OpenClaw
+### 1. Start OpenClaw
 
 ```bash
 openclaw status
-openclaw gateway start   # 如果未运行
+openclaw gateway start   # if not running
 ```
 
-### 2. 打开目标平台
+### 2. Open Target Platform
 
 ```bash
-# 抖音
+# Douyin
 openclaw browser open https://www.douyin.com/?recommend=1
 
-# 小红书
+# Xiaohongshu
 openclaw browser open https://www.xiaohongshu.com/explore
 ```
 
-### 3. 配置偏好策略
+### 3. Configure Preference Policy
 
-告诉Openclaw生成什么样的偏好策略 `*_policy.md`，告诉 AI 你喜欢什么、不喜欢什么：
+Tell OpenClaw to generate a preference policy `*_policy.md` — define what you like and dislike:
 
 ```markdown
-# 偏好策略
+# Preference Policy
 
-**目标内容（满足任一即点赞）：**
-- 你喜欢的类型A
-- 你喜欢的类型B
+**Target content (like if any match):**
+- Type A you like
+- Type B you like
 - ...
 
-**非目标内容（跳过）：**
-- 游戏、体育、新闻
+**Non-target content (skip):**
+- Gaming, sports, news
 - ...
 
-**阈值：宽松**
+**Threshold: Loose**
 ```
 
-### 4. 开始运行
+### 4. Start Browsing
 
 ```bash
 openclaw skill douyin-edge browse --target-count 20
 ```
 
-然后回去写论文吧 ☕ 回来的时候 20 个赞已经点完了。
+Go back to your paper ☕ — 20 likes will be done by the time you return.
 
 ---
 
-## 📁 项目结构
+## 📁 Project Structure
 
 ```
 PhdBooster/
 ├── 📂 assets/
-├── 📄 edge_policy.md              # 偏好策略（你的审美标准）
-├── 🐍 analyze_edge.py             # 视觉分析包装器（Kimi → Ollama 回退）
-├── 🐍 douyin_browse_optimized.py  # 主循环脚本（优化版）
-├── 🔧 kimi_query.py               # Kimi 2.5 API 客户端
-├── 🔧 ollama_query.py             # Ollama API 客户端
-├── 📋 SKILL.md                    # OpenClaw Skill 定义
-└── 📋 TOOLS.md                    # 工具参考文档
+│   ├── logo.png                   # Project logo (Dr. Lobster)
+│   ├── banner.png                 # Brand banner
+│   ├── cabian_definition.png      # Edge content definition reference
+│   ├── demo-analysis.jpg          # Demo: AI analysis result
+│   └── demo-screenshot.jpg        # Demo: visual comparison
+├── 📄 edge_policy.md              # Preference policy — Chinese
+├── 📄 edge_policy_en.md           # Preference policy — English
+├── 📄 douoyin_edge_workflow.md    # Detailed workflow — Chinese
+├── 📄 douyin_edge_workflow_en.md  # Detailed workflow — English
+├── 🐍 analyze_edge.py             # Vision analysis wrapper (Kimi → Ollama fallback)
+├── 🔧 kimi_query.py               # Kimi 2.5 API client
+├── 🔧 ollama_query.py             # Ollama API client
+├── 📋 SKILL.md                    # OpenClaw skill definition
+├── 📋 TOOLS.md                    # Tools reference
+├── 📋 README.md                   # This file (English)
+└── 📋 README_CN.md                # Chinese version
 ```
 
 ---
 
-## ⚠️ 已知不足 & Roadmap
+## 📚 Documentation
 
-**当前痛点：**
-
-- 🐢 OpenClaw 吞吐较慢，即使用 step-3.5-flash 速度也一般
-- ⏱️ OpenClaw Browser 的 CDP 操作延迟是原生的 ~10 倍（snapshot / screenshot / evaluate 平均 10s）
-
-**未来计划：**
-
-- 🔌 Playwright 直连绕过 OpenClaw Gateway，大幅降低延迟
-- ⚡ 并行视觉分析——排队多截图并发送模型
-- 🧠 自适应滚动等待——检测新内容加载而非固定延迟
-- 📊 策略自学习——收集误报/漏报反馈自动优化偏好策略
-- 🌐 更多平台支持（B站、微博……）
+- [**SKILL.md**](./SKILL.md) — OpenClaw skill definition: commands, configuration, and how the skill works
+- [**TOOLS.md**](./TOOLS.md) — Tools reference: Ollama local LLM setup, text & vision query usage
+- [**douyin_edge_workflow_en.md**](./douyin_edge_workflow_en.md) — Detailed Douyin browsing workflow (English) | [中文版](./douoyin_edge_workflow.md)
+- [**edge_policy_en.md**](./edge_policy_en.md) — Preference policy (English) | [中文版](./edge_policy.md)
 
 ---
 
-## 🤗 开源模型
+## ⚠️ Known Limitations & Roadmap
 
-视觉分析的备用模型已上传至 HuggingFace：
+**Current pain points:**
+
+- 🐢 OpenClaw throughput is slow — even with step-3.5-flash, speed is mediocre
+- ⏱️ OpenClaw Browser CDP operations have ~10x latency vs native (snapshot / screenshot / evaluate average 10s each)
+
+**Future plans:**
+
+- 🔌 Playwright direct connection — bypass OpenClaw Gateway for much lower latency
+- ⚡ Parallel vision analysis — queue multiple screenshots and send concurrently
+- 🧠 Adaptive scroll waiting — detect new content loading instead of fixed delays
+- 📊 Policy self-learning — collect false positive/negative feedback to auto-optimize preferences
+- 🌐 More platforms (Bilibili, Weibo, ...)
+
+---
+
+## 🤗 Open Source Model
+
+The fallback vision model is uploaded to HuggingFace:
 
 👉 [**LEONW24/Qwen3.5-9B-Uncensored**](https://huggingface.co/LEONW24/Qwen3.5-9B-Uncensored)
 
-基于 Qwen3.5-9B 的 uncensored 版本，去除了内容安全限制，适合本项目的视觉判断场景。配合 Ollama 部署，完全本地运行，免费无限制。
+An uncensored version of Qwen3.5-9B with content safety restrictions removed, suitable for this project's visual analysis tasks. Deploy with Ollama for completely local, free, unlimited usage.
 
 ---
 
 ## 📜 Disclaimer
 
-本项目仅供学习和研究用途。使用自动化工具操作第三方平台可能违反其服务条款，请自行评估风险，佛系使用，后果自负。
+This project is for educational and research purposes only. Using automation tools on third-party platforms may violate their Terms of Service. Please assess risks on your own — use responsibly.
 
 ---
 
@@ -238,7 +258,7 @@ PhdBooster/
 
 **PhdBooster 🎓🚀**
 
-*让每一次摸鱼都物超所值*
+*Make every break count*
 
 Made with ❤️ by a stressed PhD student
 
